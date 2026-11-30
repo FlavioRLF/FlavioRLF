@@ -1,26 +1,50 @@
+![](assets/signature.svg)
+
 # Flávio Ribeiro Lima Filho
 
-**Software engineer working on backend and distributed systems**
+**Backend Engineering & Intelligent Systems**  
+Computer Engineer · Distributed Systems · Applied AI
 
-I'm a software engineer from Brazil. I started working professionally in February 2024, the year I earned my bachelor's degree in Computer Engineering. Most of my work is in Java. My interest in applied AI comes from building a hospital triage prototype for my undergraduate thesis.
+I’m a software engineer from Brazil working on distributed backend systems. I design services that need to coordinate work as load grows and recover without losing or repeating it. That concern with reliability shapes my approach to intelligent systems: What can a model decide, and which guarantees must the surrounding software provide?
 
-## Backend engineering and distributed systems
+## Backend Engineering & Distributed Systems
 
-I build REST APIs, message consumers, and batch jobs in Java, primarily with Spring Boot and Quarkus. When a service misbehaves in production, I use logs, metrics, and traces to narrow down the cause. I also work with Angular when a change needs to reach the user interface.
+<img src="assets/java.svg" alt="" width="22" height="22"> Java &nbsp; <img src="assets/spring.svg" alt="" width="22" height="22"> Spring Boot &nbsp; <img src="assets/quarkus.svg" alt="" width="22" height="22"> Quarkus &nbsp; <img src="assets/postgresql.svg" alt="" width="22" height="22"> PostgreSQL
 
-My [idempotency lab](https://github.com/FlavioRLF/idempotency-lab) explores a problem I care about: a consumer writes to the database, then stops before acknowledging the message. The broker delivers it again. The lab puts two Java consumers side by side so you can see what changes when one records which messages it has already processed.
+I build Java microservices, from REST APIs to asynchronous consumers and batch jobs. The difficult cases often occur after a write succeeds: a consumer stops before acknowledging a message and the broker redelivers it, or a restarted job encounters a record it has already processed.
 
-## Applied AI: thesis and current interests
+- **Idempotency and transactional consistency:** recording a message ID and applying its business effect in separate transactions leaves a failure window between the two writes.
+- **Concurrency and batch processing:** adding workers can improve throughput, but only if they can claim work without processing the same record twice. Restart behavior matters as much as the initial partitioning.
 
-For my thesis, I investigated whether a language model could help assign a triage priority from patient intake information. I built the prototype in Python with FastAPI, used the OpenAI API for the model step, and stored the results in PostgreSQL. The goal was to study decision support, not to replace clinical judgment.
+## AI Engineering & Intelligent Systems
 
-I'm now interested in how software engineers can check the work of language models. My [engineering notes on AI](https://github.com/FlavioRLF/Developer-Playbook/blob/main/docs/ia-engenharia/README.md) describe how I approach a small change: define what a correct result looks like, give the model only the context it needs, then review the diff and run the tests. I'm exploring how that approach might work with tools connected through MCP (Model Context Protocol).
+My undergraduate research used a language model for decision support. I’m now exploring how agents fit into backend workflows. A model might choose the next tool in a workflow; deterministic code should still check its arguments, enforce permissions and decide whether a retry is safe. Consequential actions should require human approval.
 
-## More of my work
+- **Application development:** <img src="assets/python.svg" alt="" width="22" height="22"> Python &nbsp; <img src="assets/fastapi.svg" alt="" width="22" height="22"> FastAPI &nbsp; <img src="assets/openai.svg" alt="" width="22" height="22"> OpenAI API. My thesis used this stack for a triage prototype.
+- **Agent orchestration and automation:** <img src="assets/langchain.svg" alt="" width="22" height="22"> LangChain &nbsp; <img src="assets/langgraph.svg" alt="" width="22" height="22"> LangGraph &nbsp; <img src="assets/n8n.svg" alt="" width="22" height="22"> n8n. My interests include context engineering and connecting tools through the <img src="assets/mcp.svg" alt="" width="22" height="22"> Model Context Protocol (MCP).
+- **AI-assisted engineering:** <img src="assets/claude.svg" alt="" width="22" height="22"> Claude &nbsp; <img src="assets/codex.svg" alt="" width="22" height="22"> Codex. For coding assistants, the useful output is a reviewable change that meets explicit acceptance criteria.
+- **Model execution and evaluation:** I’m exploring how local inference compares with cloud-hosted LLMs on the same tasks. Useful checks include tool selection, latency and what happens when a model returns an invalid result.
 
-- [Quarkus API with Cucumber](https://github.com/FlavioRLF/quarkus-cucumber): executable scenarios describe what a caller should receive when creating, updating, or looking up a customer.
-- [Developer Playbook](https://github.com/FlavioRLF/Developer-Playbook): my technical notebook, written in Portuguese. It includes troubleshooting guides for Maven builds, SQL queries, and deployments on Kubernetes and OpenShift.
+## Cloud Architecture, Operations & Observability
 
-I'm studying AWS architecture in preparation for the AWS Certified Solutions Architect – Associate exam and considering graduate study in AI.
+<img src="assets/kubernetes.svg" alt="" width="22" height="22"> Kubernetes &nbsp; <img src="assets/docker.svg" alt="" width="22" height="22"> Docker &nbsp; <img src="assets/aws.svg" alt="" width="22" height="22"> AWS &nbsp; <img src="assets/helm.svg" alt="" width="22" height="22"> Helm
 
-**Languages:** Portuguese (native) and English (advanced).
+My professional work includes container orchestration with Kubernetes, CI/CD and production troubleshooting. For a slow application, I look for the limiting resource before changing the deployment: more replicas can relieve CPU saturation but can also increase pressure on an already busy database. AWS architecture is an area of study.
+
+<img src="assets/prometheus.svg" alt="" width="22" height="22"> Prometheus metrics can reveal a latency spike in <img src="assets/grafana.svg" alt="" width="22" height="22"> Grafana; an <img src="assets/opentelemetry.svg" alt="" width="22" height="22"> OpenTelemetry trace can distinguish time in a queue from time in a downstream call. A trace ID then connects the slow operation to its logs. My [observability notes](https://github.com/FlavioRLF/Developer-Playbook/blob/main/docs/observabilidade/README.md) describe the signals and how to correlate them.
+
+## Selected Work
+
+### Distributed systems · [Idempotency lab](https://github.com/FlavioRLF/idempotency-lab)
+
+Personal lab comparing two Java consumers after a database commit but before broker acknowledgement. One repeats the write on redelivery; the other checks a stored message ID.
+
+### Applied AI · Hospital triage prototype
+
+Undergraduate thesis in Computer Engineering. A FastAPI service used the OpenAI API to suggest a triage priority from patient intake information and stored the result in PostgreSQL. Its purpose was to study clinical decision support.
+
+### More Code and Notes
+
+[Quarkus API with Cucumber](https://github.com/FlavioRLF/quarkus-cucumber) tests an HTTP contract with a mocked service. The [Developer Playbook](https://github.com/FlavioRLF/Developer-Playbook) includes Portuguese guides to [AI-assisted engineering](https://github.com/FlavioRLF/Developer-Playbook/blob/main/docs/ia-engenharia/README.md) and [Helm troubleshooting](https://github.com/FlavioRLF/Developer-Playbook/blob/main/docs/kubernetes-openshift/helm-upgrade-falha.md).
+
+**Languages:** Portuguese (Native) · English (C1 — Advanced)
