@@ -1,31 +1,26 @@
-<div>
-   <h1>About Me</h1>
-      💻 Computer Engineering
-</div>
-<br>
-<div align="left">
-   <img height="200em" src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FlavioRLF&theme=algolia"/>
-   <img height "130em" src="http://github-profile-summary-cards.vercel.app/api/cards/stats?username=FlavioRLF&theme=algolia"/>
-   <img height="140em" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=FlavioRLF&layout=compact&langs_count=7&theme=algolia&hide_border=true"/>
- </a>
-</div>
+# Flávio Ribeiro Lima Filho
 
-<!-- [![Ashutosh's github activity graph](https://github-readme-activity-graph.cyclic.app/graph?username=FlavioRLF&theme=react-dark)](https://github.com/ashutosh00710/github-readme-activity-graph) -->
-<p align="left"> <a href="https://www.gnu.org/software/bash/" target="_blank">  <a href="https://www.w3schools.com/css/" target="_blank"> 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/maven/maven-original.svg" alt="maven" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-original.svg" alt="kubernetes" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="oracle" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="docker" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg" alt="jenkins" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg" alt="spring" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="c3" width="40" heigth="40"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="mongodb" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="mysql" width="40" height="40"/> </a>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg" alt="flask" width="40" height="40"/> </a>
-<!--<a href="https://www.w3.org/html/" target="_blank">-->
+**Software engineer working on backend and distributed systems**
+
+I'm a software engineer from Brazil. I started working professionally in February 2024, the year I earned my bachelor's degree in Computer Engineering. Most of my work is in Java. My interest in applied AI comes from building a hospital triage prototype for my undergraduate thesis.
+
+## Backend engineering and distributed systems
+
+I build REST APIs, message consumers, and batch jobs in Java, primarily with Spring Boot and Quarkus. When a service misbehaves in production, I use logs, metrics, and traces to narrow down the cause. I also work with Angular when a change needs to reach the user interface.
+
+My [idempotency lab](https://github.com/FlavioRLF/idempotency-lab) explores a problem I care about: a consumer writes to the database, then stops before acknowledging the message. The broker delivers it again. The lab puts two Java consumers side by side so you can see what changes when one records which messages it has already processed.
+
+## Applied AI: thesis and current interests
+
+For my thesis, I investigated whether a language model could help assign a triage priority from patient intake information. I built the prototype in Python with FastAPI, used the OpenAI API for the model step, and stored the results in PostgreSQL. The goal was to study decision support, not to replace clinical judgment.
+
+I'm now interested in how software engineers can check the work of language models. My [engineering notes on AI](https://github.com/FlavioRLF/Developer-Playbook/blob/main/docs/ia-engenharia/README.md) describe how I approach a small change: define what a correct result looks like, give the model only the context it needs, then review the diff and run the tests. I'm exploring how that approach might work with tools connected through MCP (Model Context Protocol).
+
+## More of my work
+
+- [Quarkus API with Cucumber](https://github.com/FlavioRLF/quarkus-cucumber): executable scenarios describe what a caller should receive when creating, updating, or looking up a customer.
+- [Developer Playbook](https://github.com/FlavioRLF/Developer-Playbook): my technical notebook, written in Portuguese. It includes troubleshooting guides for Maven builds, SQL queries, and deployments on Kubernetes and OpenShift.
+
+I'm studying AWS architecture in preparation for the AWS Certified Solutions Architect – Associate exam and considering graduate study in AI.
+
+**Languages:** Portuguese (native) and English (advanced).
